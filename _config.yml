@@ -1,0 +1,18 @@
+title: "Aruhi and the Tech World"
+tagline: "From bytes to breakthroughs"
+description: "A curated collection of what I learn, build, and explore in the tech world."
+author: "Aruhi Kashyap"
+url: "https://AruhiKashyap.github.io"
+baseurl: ""
+timezone: "Asia/Kolkata"
+avatar: "/assets/img/avatar.png"
+
+markdown: kramdown
+highlighter: rouge
+permalink: /posts/:title/
+
+social:
+  github: "https://github.com/AruhiKashyap"
+  linkedin: "https://www.linkedin.com/in/aruhi-kashyap"
+  twitter: "https://x.com/Aruhi_1123"
+ 
