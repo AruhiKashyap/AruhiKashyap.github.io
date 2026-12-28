@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="profile">
+        <a href="{{ '/' | relative_url }}">
+          <img src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" class="avatar">
+        </a>
+        <h1 class="site-title">{{ site.title }}</h1>
+        <p class="site-tagline">{{ site.tagline }}</p>
+      </div>
+
+      <nav class="nav-links">
+        <a href="{{ '/' | relative_url }}">🏠 Home</a>
+        <a href="{{ '/topics' | relative_url }}">🗂️ Topics</a>
+        <a href="{{ '/about' | relative_url }}">👤 About</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="social-links">
+          <a href="{{ site.social.github }}" target="_blank" title="GitHub">GitHub</a>
+          <a href="{{ site.social.linkedin }}" target="_blank" title="LinkedIn">LinkedIn</a>
+          <a href="{{ site.social.twitter }}" target="_blank" title="X">X</a>
+        </div>
+        <button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      {{ content }}
+      <footer class="site-footer">
+        <p>© {{ "now" | date: "%Y" }} {{ site.author }}. Built from scratch with Jekyll.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      document.body.classList.add('light-mode');
+      btn.textContent = '🌙 Dark Mode';
+    } else {
+      btn.textContent = '☀️ Light Mode';
+    }
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      btn.textContent = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+    });
+  </script>
+</body>
+</html>
